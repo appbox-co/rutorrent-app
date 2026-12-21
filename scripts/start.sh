@@ -263,6 +263,12 @@ cat << 'EOF' > /torrents/config/rutorrent/html/plugins/check_port/conf.php
 $useWebsite = "yougetsignal";
 EOF
 
+# Each instance keeps its own copy of the web UI, which start.sh does not
+# refresh on every update, so put the tracklabels fix in place on each start.
+if [[ -d /torrents/config/rutorrent/html/plugins/tracklabels ]]; then
+    cp /sources/html/plugins/tracklabels/action.php /torrents/config/rutorrent/html/plugins/tracklabels/action.php
+fi
+
 ###########################[ PERMISSIONS ]###############################
 # Make it so users can see /torrents/home
 sed -i 's/true/false/g' /torrents/config/rutorrent/html/plugins/_getdir/conf.php

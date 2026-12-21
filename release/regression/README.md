@@ -19,3 +19,4 @@ FastCGI requests to it the way nginx does.
 | `cve-2026-128090-phar-pubkey.sh` | `0002-CVE-2026-11-19-php-src.patch` (keyless phar signature refused next to a .pubkey) |
 | `nginx-auth.sh` | `sources/nginx-site.conf` (PHP scripts require the ruTorrent login) |
 | `session-layout.sh` | `scripts/session-layout.sh` (switching from ruTorrent 5 keeps the rTorrent session) |
+| `tracklabels-icons.sh` | `sources/tracklabels-action.php` (one icon download at a time, short timeouts, a dead tracker skipped for a week; start.sh installs it) |

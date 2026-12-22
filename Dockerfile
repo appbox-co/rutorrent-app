@@ -5,7 +5,8 @@
 # packages replaced, so the PHP ABI, extensions (including the PECL geoip
 # module), configuration and the ruTorrent code stay as they were. Stage 2
 # also installs sources/nginx-site.conf, the deployed nginx site with the
-# login required for PHP scripts.
+# login required for PHP scripts, and sources/tracklabels-action.php, which
+# stops the tracklabels plugin's icon downloads from taking every PHP worker.
 
 ARG PHP72_SOURCE_VERSION=7.2.24-0ubuntu0.18.04.17
 ARG PHP72_LOCAL_SUFFIX=+cylo3
@@ -69,6 +70,14 @@ RUN apt-get update \
 # The deployed nginx site, with the login also required for PHP scripts.
 COPY --chmod=0644 sources/nginx-site.conf /etc/nginx/sites-available/default
 RUN nginx -t
+
+# The tracklabels plugin with one icon download at a time, short download
+# timeouts and a week's pause after a failure. start.sh copies it into each
+# instance. sources/tracklabels-action.php is forked from the file this base
+# image ships (the commit that added it holds the unchanged copy): compare it
+# with the new base image's file when the base digest changes.
+COPY --chmod=0644 sources/tracklabels-action.php /sources/html/plugins/tracklabels/action.php
+RUN php7.2 -l /sources/html/plugins/tracklabels/action.php
 
 ADD scripts /scripts
 

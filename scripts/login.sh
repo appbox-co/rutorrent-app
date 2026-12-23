@@ -6,7 +6,8 @@
 # changed in Appbox never reached an installed instance. login-applied holds a
 # hash of the last password this script set. While it matches, .htpasswd is
 # left alone, so a password edited by hand survives a restart or an update.
-# Other users' logins are always kept.
+# Other users' logins are always kept. That includes the old name's login when
+# RUTORRENT_USER changes, which must be removed by hand.
 #
 # An instance from before login-applied existed gets the Appbox password on
 # its first start. Its .htpasswd can't show whether that password is new:

@@ -246,15 +246,11 @@ fi
 ###########################[ NGINX SETUP ]###############################
 
 if [[ ! -f /torrents/config/rutorrent/html/.htpasswd ]]; then
-    printf '%s:%s\n' \
-    "$RUTORRENT_USER" \
-    "$(printf '%s' "$RUTORRENT_PASSWORD" | openssl passwd -apr1 -stdin)" \
-    > /torrents/config/rutorrent/html/.htpasswd
-
-    chmod 640 /torrents/config/rutorrent/html/.htpasswd
-
     rm -rf /torrents/config/rutorrent/html/index.php
 fi
+
+# Set the login when the instance is new or its password was changed in Appbox.
+/scripts/login.sh /torrents/config/rutorrent
 
 cat << 'EOF' > /torrents/config/rutorrent/html/plugins/check_port/conf.php
 <?php

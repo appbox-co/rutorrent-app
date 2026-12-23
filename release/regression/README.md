@@ -20,3 +20,4 @@ FastCGI requests to it the way nginx does.
 | `nginx-auth.sh` | `sources/nginx-site.conf` (PHP scripts require the ruTorrent login) |
 | `session-layout.sh` | `scripts/session-layout.sh` (switching from ruTorrent 5 keeps the rTorrent session) |
 | `tracklabels-icons.sh` | `sources/tracklabels-action.php` (one icon download at a time, short timeouts, a dead tracker skipped for a week; start.sh installs it) |
+| `login-password.sh` | `scripts/login.sh` (a password changed in Appbox replaces the old one, other users stay; the password stays out of the container log) |
